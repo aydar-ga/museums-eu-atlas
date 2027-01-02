@@ -1,16 +1,21 @@
-# Codex Agent Guide
+# Agent Guide
 
-This repository is public. Its internal docs (agent index, architecture, decisions, roadmap, operations, owner actions) live in the owner's private notes at `../ag-dev-meta/projects/museums-eu-atlas/docs/`. Read `AGENT_INDEX.md` there first when it is available. This repository is `museums-eu-atlas`, an English Europe/global art museum atlas built with Next.js App Router, React, TypeScript, local images, magic-link auth route handlers, and browser localStorage planned/visited progress.
+Rules for every coding agent. `CLAUDE.md` only imports this file.
+
+This repository is public. Its internal docs (agent index, architecture, decisions, roadmap, operations, owner actions) live in the owner's private notes at `../ag-dev-meta/projects/museums-eu-atlas/docs/`. Read `AGENT_INDEX.md` there first when it is available. This repository is `museums-eu-atlas`, an English Europe/global art museum atlas built with Next.js App Router, React, TypeScript, local images, magic-link auth route handlers, and planned/visited progress kept in browser localStorage and synced to the account when signed in.
 
 ## Hard Guardrails
 
 - Keep the Next.js/TypeScript/Vercel stack unless a concrete requirement justifies another migration.
 - Do not reintroduce Flask, uv, Poetry, Python app code, or Docker-by-default workflow.
-- Do not hotlink museum images at runtime.
+- Use `npm` scripts for dependencies and commands. Local dev runs on port `5001` unless `APP_PORT` is set.
+- Do not hotlink museum images at runtime. Keep them under `public/images`, and keep `docs/sources.md` current when they change.
+- Keep sign-in minimal: an email magic link, a session and the account panel.
 - Preserve stable `data-testid` selectors or update e2e tests in the same change.
 - Preserve the light/dark theme switcher contract: header icon controls, `museumsEuAtlasTheme` localStorage key, system fallback, and e2e coverage when changed.
 - Do not add a mascot or character layer unless explicitly requested.
 - Preserve the Europe/global art museum identity; do not copy Russian product content from `museums-tracker-ru`.
+- Deploy with the Vercel CLI only when asked.
 
 ## Required After Every Iteration
 
